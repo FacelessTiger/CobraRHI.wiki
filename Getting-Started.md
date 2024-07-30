@@ -51,7 +51,7 @@ Cobra::Queue& queue = context.GetQueue(Cobra::QueueType::Graphics);
 ```
 
 ## Drawing a triangle
-Now that we're initialized we can start drawing, to get started with we want to create a shader to draw to. Make a file in the project directory called `Triangle.slang` and set its contents to
+Now that we're initialized we can start drawing, to get started with we want to create a shader to draw with. Make a file in the project directory called `Triangle.slang` and set its contents to
 ```
 struct VertexOutput
 {
