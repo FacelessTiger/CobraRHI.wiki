@@ -14,7 +14,7 @@ This is a tutorial for getting started with making an application with CobraRHI.
 And that's it! Simply run cmake as normal and it will generate appropriately. If you'd like to change the graphics API backend that CobraRHI relies on add `-DBACKEND=VK` to the cmake command, replacing VK with one of the backends (VK/DX/ML). Currently only VK is implemented and is the default if no backend is specified.
 
 ## Initialization
-To get started you want to include CobraRHI simply by doing `#include <CobraRHI.h>`, then we can get begin.
+To get started you want to include CobraRHI simply by doing `#include <CobraRHI.h>`, then we can begin.
 
 You want to start by making the `GraphicsContext` object, which will initialize everything and be used to make all the other classes. This takes a `ContextConfig` object which contains some options namely
 * `Debug` enables validation, not recommended in release
