@@ -1,5 +1,3 @@
-Welcome to the CobraRHI wiki!
----
 # Index
 * General Documentation
 * Features
@@ -11,5 +9,5 @@ Welcome to the CobraRHI wiki!
 
 ---
 # Features
-# Simplified initialization
+## Simplified initialization
 blah blah
