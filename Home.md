@@ -6,16 +6,17 @@
    * [Implicit image transitions](#implicit-image-transitions)
    * [On-demand pipeline compilation](#on-demand-pipeline-compilation)
    * [Enforced bindless](#enforced-bindless)
+   * [RAII](#raii)
 
 ---
 ## General Documentation
-* Getting started
+* [Getting Started](https://github.com/FacelessTiger/CobraRHI/wiki/Getting-Started)
 * Classes
 * Imgui Backend
 
 ## Features
 ### Simplified initialization
-* Initialization
+* See the [initialization section](https://github.com/FacelessTiger/CobraRHI/wiki/Getting-Started#initialization) in Getting Started
 ### Simplified synchronization and command list recycling
 * Synchronization
 * See the acquire section in CommandList
@@ -25,3 +26,5 @@
 * See the pipeline state section in CommandList
 ### Enforced Bindless
 * See the Shader Resource Use page
+### RAI
+* All CobraRHI types are move-only and are automatically destroyed when they go out of scope. No manual deletion required.
