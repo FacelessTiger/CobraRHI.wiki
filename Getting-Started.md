@@ -178,3 +178,9 @@ cmd.Present(swapchain);
 wait = queue.Submit(cmd, {});
 queue.Present(swapchain, {});
 ```
+
+If you run this now you should see your beautiful rainbow triangle!
+
+Two things to note about the swapchain
+1. Whenever you resize the window you have to call `swapchain.Resize(Cobra::uVec2 { newWidth, newHeight });` or you'll get errors.
+2. If the width or height (or both if minimized!) of the window is 0 then it's invalid to draw to it. Consider wrapping the draw loop in an if statement to avoid this.
