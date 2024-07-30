@@ -1,6 +1,6 @@
 # Index
-* General Documentation
-* [Features](https://github.com/FacelessTiger/CobraRHI/wiki#simplified-initialization)
+* [General Documentation](#general-documentation)
+* [Features](#simplified-initialization)
    * [Simplified initialization](#simplified-initialization)
    * [Simplified synchronization and command list recycling](#simplified-synchronization-and-command-list-recycling)
    * [Implicit image transitions](#implicit-image-transitions)
@@ -8,6 +8,11 @@
    * [Enforced bindless](#enforced-bindless)
 
 ---
+## General Documentation
+* Getting started
+* Classes
+* Imgui Backend
+
 ## Features
 ### Simplified initialization
 * Initialization
