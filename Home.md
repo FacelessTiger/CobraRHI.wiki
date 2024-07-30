@@ -2,10 +2,10 @@
 * General Documentation
 * [Features](https://github.com/FacelessTiger/CobraRHI/wiki#simplified-initialization)
    * [Simplified initialization](#simplified-initialization)
-   * [Simplified synchronization and command list recycling](https://github.com/FacelessTiger/CobraRHI/wiki#simplified-synchronization-and-command-list-recycling)
-   * [Implicit image transitions](https://github.com/FacelessTiger/CobraRHI/wiki#implicit-image-transitions)
-   * On-demand pipeline compilation
-   * Enforced bindless
+   * [Simplified synchronization and command list recycling](#simplified-synchronization-and-command-list-recycling)
+   * [Implicit image transitions](#implicit-image-transitions)
+   * [On-demand pipeline compilation](#on-demand-pipeline-compilation)
+   * [Enforced bindless](#enforced-bindless)
 
 ---
 ## Features
