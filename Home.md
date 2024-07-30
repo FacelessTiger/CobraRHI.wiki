@@ -26,5 +26,5 @@
 * See the pipeline state section in CommandList
 ### Enforced Bindless
 * See the Shader Resource Use page
-### RAI
+### RAII
 * All CobraRHI types are move-only and are automatically destroyed when they go out of scope. No manual deletion required.
