@@ -141,7 +141,7 @@ And *actually* present it to the screen (we just prepared the image before)
 ```cpp
 queue.Present(swapchain, {});
 ```
-Now, an issue with this is we're just spamming the commands to the GPU every frame. We need to block the CPU until the GPU is finished to do that, luckily the queue submit returns a `SyncPoint`, which we can use to wait until our submitted commands are done!
+Now, an issue with this is we're just spamming the commands to the GPU every frame. We need to block the CPU until the GPU is finished to avoid doing that, luckily the queue submit returns a `SyncPoint`, which we can use to wait until our submitted commands are done!
 
 Outside of the draw loop store a `SyncPoint`
 ```cpp
