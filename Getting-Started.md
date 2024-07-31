@@ -3,6 +3,7 @@
 * [Compiling/linking](#compilinglinking)
 * [Initialization](#initialization)
 * [Drawing a triangle](#drawing-a-triangle)
+* [Moving to a storage buffer](#moving-to-a-storage-buffer)
 
 ## Preamble
 This is a tutorial for getting started with making an application with CobraRHI. This simplifies quite a large amount of low-level APIs, but is still low-level itself which means power but also lots of work to do simple things like loading models. This tutorial will assume you have simple knowledge of APIs like Vulkan or Directx12, but will clarify where necessary.
@@ -184,3 +185,23 @@ If you run this now you should see your beautiful rainbow triangle!
 Two things to note about the swapchain
 1. Whenever you resize the window you have to call `swapchain.Resize(Cobra::uVec2 { newWidth, newHeight });` or you'll get errors.
 2. If the width or height (or both if minimized!) of the window is 0 then it's invalid to draw to it. Consider wrapping the draw loop in an if statement to avoid this.
+
+## Moving to a storage buffer
+For ease of use we're going to share struct definitions on host and device. Next to the `Triangle.slang` we're going to make a `SharedShaderDefs.inl`, include this in both our shader and c++ code. It will contain
+```cpp
+#pragma once
+
+#include <Slang/Cobra.slang>
+
+struct Vertex
+{
+   float3 position;
+   float3 color;
+}
+
+struct DrawPush
+{
+   const Ptr<Vertex> vertices;
+}
+```
+`Cobra.slang` just contains some typedefs and utility. To 
