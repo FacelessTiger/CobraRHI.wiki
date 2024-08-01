@@ -206,7 +206,7 @@ struct DrawPush
    const Ptr<Vertex> vertices;
 }
 ```
-`Cobra.slang` just contains some typedefs and utility. We're going to reference the buffer via a GPU pointer (it doesn't have to be const, but it'll make it faster). To pass in this buffer we're going to do it via a small bit of data we can change at will (only 128 bytes) called push constants! Which define the layout for in the `DrawPush` struct.
+`Cobra.slang` just contains some typedefs and utility. We're going to reference the buffer via a GPU pointer (it doesn't have to be const, but it'll make it faster). To pass in this buffer we're going to do it via a small bit of data we can change at will (only 128 bytes) called push constants! Which we define the layout for in the `DrawPush` struct.
 
 Now we can edit `Triangle.Slang` to use these new structs
 ```
