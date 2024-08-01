@@ -76,7 +76,7 @@ VertexOutput vertexMain(uint vertexID: SV_VertexID)
    };
 
    VertexOutput output;
-   output.position = float4(positions[vertexID], 1);
+   output.position = float4(positions[vertexID], 0, 1);
    output.color = colors[vertexID];
    return output;
 }
@@ -187,6 +187,8 @@ Two things to note about the swapchain
 2. If the width or height (or both if minimized!) of the window is 0 then it's invalid to draw to it. Consider wrapping the draw loop in an if statement to avoid this.
 
 ## Moving to a storage buffer
+We're ready to move to a storage buffer now!
+
 For ease of use we're going to share struct definitions on host and device. Next to the `Triangle.slang` we're going to make a `SharedShaderDefs.inl`, include this in both our shader and c++ code. It will contain
 ```cpp
 #pragma once
@@ -195,7 +197,7 @@ For ease of use we're going to share struct definitions on host and device. Next
 
 struct Vertex
 {
-   float3 position;
+   float2 position;
    float3 color;
 }
 
@@ -204,4 +206,77 @@ struct DrawPush
    const Ptr<Vertex> vertices;
 }
 ```
-`Cobra.slang` just contains some typedefs and utility. To 
+`Cobra.slang` just contains some typedefs and utility. We're going to reference the buffer via a GPU pointer (it doesn't have to be const, but it'll make it faster). To pass in this buffer we're going to do it via a small bit of data we can change at will (only 128 bytes) called push constants! Which define the layout for in the `DrawPush` struct.
+
+Now we can edit `Triangle.Slang` to use these new structs
+```
+#include "SharedShaderDefs.inl"
+
+struct VertexOutput
+{
+   float4 position: SV_Position;
+   float3 color;
+};
+
+[vk::push_constant] DrawPush push;
+
+[shader("vertex")]
+VertexOutput vertexMain(uint vertexID: SV_VertexID)
+{
+   Vertex vertex = push.vertices[vertexID];
+
+   VertexOutput output;
+   output.position = float4(vertex.position, 0, 1);
+   output.color = vertex.color;
+   return output;
+}
+
+[shader("pixel")]
+float4 pixelMain(VertexOutput vertexOutput): SV_Target
+{
+   return float4(vertexOutput.color, 1);
+}
+```
+Noticeably this now works for any number of vertices, not just 3!
+
+Now c++ side, outside of our draw loop we're going to create the vertex data in an array.
+```cpp
+auto vertices = std::to_array<Vertex>({
+   { .position = { 0.0, 0.5 }, .color = { 1, 0, 0 } },
+   { .position = { 0.5,-0.5 }, .color = { 0, 1, 0 } },
+   { .position = { 0.5,-0.5 }, .color = { 0, 1, 0 } }
+});
+size_t verticesSize = vertices.size() * sizeof(Vertex);
+```
+
+Now we can create the buffer to hold the data. We're going to make it mapped which means we can access a cpu pointer to directly copy the data in, but its slower than a device local buffer (which we'll fix in a second).
+```cpp
+Cobra::Buffer vertexBuffer(context, verticesSize, Cobra::BufferUsage::Storage, Cobra::BufferFlags::Mapped);
+memcpy(vertexBuffer.GetHostAddress(), vertices.data(), verticesSize);
+```
+
+Now in the draw loop after binding our shaders we can pass in the aforementioned push constant.
+```cpp
+cmd.PushConstant(DrawPush {
+   .vertices = vertexBuffer.GetDeviceAddress()
+});
+```
+You probably want to change the draw to use the vertex count instead of hardcoding 3 too.
+```cpp
+cmd.Draw(vertices.size(), 1, 0, 0);
+```
+If you run it now you should see our beautiful triangle again!
+
+Now about the mapped situation for our buffer, you could fix the speed issue by just making it device local as well as mapped (`Cobra::BufferFlags::Mapped | Cobra::BufferFlags::DeviceLocal`). But this eats into what's called BAR memory, which most devices only have 256mb of. If you have a newer GPU then you have something called ReBAR, which lets you map all of vram if you want! So, if you're only targeting newer GPUs then it's fine to do both of these flags, but otherwise you'd probably prefer to send in the data via a staging buffer. That is, have the vertex buffer be device local anyways then copy the data to it via a temporary mapped buffer.
+```cpp
+Cobra::Buffer vertexBuffer(context, verticesSize, Cobra::BufferUsage::Storage | Cobra::BufferUsage::TransferDst, Cobra::BufferFlags::DeviceLocal);
+// Wrapping in a scope to destroy the staging buffer when done
+{
+   Cobra::Buffer staging(context, verticesSize, Cobra::BufferUsage::TransferSrc, Cobra::BufferFlags::Mapped);
+   memcpy(staging.GetHostAddress(), vertices.data(), verticesSize);
+
+   auto cmd = queue.Begin();
+   cmd.CopyBufferRegion(staging, vertexBuffer, verticesSize);
+   queue.Submit(cmd, {}).Wait();
+}
+```
