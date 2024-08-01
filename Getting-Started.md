@@ -267,7 +267,7 @@ cmd.Draw(vertices.size(), 1, 0, 0);
 ```
 If you run it now you should see our beautiful triangle again!
 
-Now about the mapped situation for our buffer, you could fix the speed issue by just making it device local as well as mapped (`Cobra::BufferFlags::Mapped | Cobra::BufferFlags::DeviceLocal`). But this eats into what's called BAR memory, which most devices only have 256mb of. If you have a newer GPU then you have something called ReBAR, which lets you map all of vram if you want! So, if you're only targeting newer GPUs then it's fine to do both of these flags, but otherwise you'd probably prefer to send in the data via a staging buffer. That is, have the vertex buffer be device local anyways then copy the data to it via a temporary mapped buffer.
+Now about the mapped situation for our buffer, you could fix the speed issue by just making it device local as well as mapped (`Cobra::BufferFlags::Mapped | Cobra::BufferFlags::DeviceLocal`). But this eats into what's called BAR memory, which most devices only have 256mb of. If you have a newer GPU then you have something called ReBAR, which lets you map all of vram if you want! So, if you're only targeting newer GPUs then it's fine to do both of these flags, but otherwise you'd probably prefer to send in the data via a staging buffer. That is, have the vertex buffer be device local only then copy the data to it via a temporary mapped buffer.
 ```cpp
 Cobra::Buffer vertexBuffer(context, verticesSize, Cobra::BufferUsage::Storage | Cobra::BufferUsage::TransferDst, Cobra::BufferFlags::DeviceLocal);
 // Wrapping in a scope to destroy the staging buffer when done
