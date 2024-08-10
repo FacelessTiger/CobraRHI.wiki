@@ -66,7 +66,7 @@ VertexOutput vertexMain(uint vertexID: SV_VertexID)
    float2 positions[3] = {
       { 0.0, 0.5 },
       { 0.5, -0.5 },
-      { -0.5, 0.5 }
+      { -0.5, -0.5 }
    };
 
    float3 colors[3] = {
@@ -107,8 +107,8 @@ cmd.SetDefaultState();
 ```
 Two of the states that we're required to set however, are the viewport and scissor. If you don't know what those are see [this section of the vulkan-tutorial](https://vulkan-tutorial.com/Drawing_a_triangle/Graphics_pipeline_basics/Fixed_functions#page_Viewports-and-scissors). We just want them both to be the size of the full screen, so we'll set them to the swapchains size
 ```cpp
-cmd.SetViewport((iVec2)swapchain.GetSize());
-cmd.SetScissor((iVec2)swapchain.GetSize());
+cmd.SetViewport((Cobra::iVec2)swapchain.GetSize());
+cmd.SetScissor((Cobra::iVec2)swapchain.GetSize());
 ```
 Now we can tell it to start rendering to our swapchain image
 ```cpp
@@ -166,8 +166,8 @@ queue.Acquire(swapchain);
 
 Cobra::CommandList cmd = queue.Begin();
 cmd.SetDefaultState();
-cmd.SetViewport((iVec2)swapchain.GetSize());
-cmd.SetScissor((iVec2)swapchain.GetSize());
+cmd.SetViewport((Cobra::iVec2)swapchain.GetSize());
+cmd.SetScissor((Cobra::iVec2)swapchain.GetSize());
 
 cmd.BeginRendering(swapchain.GetSize(), { swapchain.GetCurrent() });
 cmd.ClearColorAttachment(0, Cobra::Vec4 { 0.0f, 0.0f, 0.0f, 1.0f }, swapchain.GetSize());
